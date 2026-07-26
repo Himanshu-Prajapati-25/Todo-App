@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.http import HttpResponse
 from .models import Task
@@ -13,7 +13,27 @@ def task_create(request):
         description = request.POST.get('description', '').strip()
         if title:
             Task.objects.create(title=title, description=description)
-            return redirect(reverse('Todo:task_list'))
-        return render
+            return redirect(reverse('Todoapp:task_list'))
+        error = "Title cannot be empty."
+        return render(request, 'Todo/task_form.html', {'error': error})
+    return render(request, 'Todo/task_form.html')
+
+def task_update(request, pk):
+    task = get_object_or_404(Task, pk=pk)
+    if request.method == 'POST':
+        title = request.POST.get('title', '').strip()
+        description = request.POST.get('description', '').strip()
+        completed = request.POST.get('completed') == 'on'
+        if title:
+            task.title = title
+            task.description = description
+            task.completed = completed
+            task.save()
+            return redirect(reverse('Todoapp:task_list'))
+        return render(request, 'Todo/task_form.html', {'task':task, 'error':'title cannot be empty'})
+
+def task_delete(request, pk):
+    task = get_object_or_404(Task, pk=pk)
+      
 
         
