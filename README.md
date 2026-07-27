@@ -1,10 +1,10 @@
 # 📝 Todo App (Django)
 
-> ⚠️ **Disclaimer:** Ye project **sirf practice aur learning purpose** ke liye banaya gaya hai. Ye production-ready application nahi hai aur real-world/commercial use ke liye recommend nahi kiya jaata.
+> ⚠️ **Disclaimer:** Ye project maine **sirf practice aur learning purpose** ke liye banaya hai. Ye production-ready application nahi hai aur real-world/commercial project nahi hai.
 
 ## 📌 About
 
-Ek simple Todo application jo **Django Framework** ka use karke banaya gaya hai. Isme user apne tasks add, update, complete aur delete kar sakta hai.
+Ek simple Todo application jo **Django Framework** ka use karke maine banaya hai. Isme user(only for one person) apne tasks add, update, complete aur delete kar sakta hai.
 
 ## 🛠️ Tech Stack
 
@@ -19,38 +19,6 @@ Ek simple Todo application jo **Django Framework** ka use karke banaya gaya hai.
 - Task delete karna
 - Task list view karna
 
-## 🚀 Local Setup
-
-```bash
-# Repo clone karo
-git clone <your-repo-url>
-cd <project-folder>
-
-# Virtual environment banao aur activate karo
-python -m venv venv
-source venv/bin/activate      # Windows: venv\Scripts\activate
-
-# Dependencies install karo
-pip install -r requirements.txt
-
-# Migrations run karo
-python manage.py migrate
-
-# Server start karo
-python manage.py runserver
-```
-
-App `http://127.0.0.1:8000/` par chalega.
-
-## ☁️ Deployment (Vercel)
-
-1. `requirements.txt` update rakho aur `settings.py` mein `SECRET_KEY`, `DEBUG` ko environment variables se load karo.
-2. `ALLOWED_HOSTS` mein `.vercel.app` add karo.
-3. `STATIC_ROOT` set karo — Vercel deploy ke time `collectstatic` automatically chal jaata hai.
-4. SQLite serverless environment mein persist nahi hota, isliye production DB ke liye free **PostgreSQL** (Neon/Supabase) use karo aur `DATABASE_URL` env variable se connect karo.
-5. Code GitHub par push karke Vercel dashboard se project import karo (`Add New > Project`).
-6. Vercel project settings mein environment variables (`SECRET_KEY`, `DEBUG=False`, `DATABASE_URL`) add karo.
-7. Deploy karo, phir `vercel pull` se env vars local laake `python manage.py migrate` remote DB par run karo.
 
 ## 📂 Project Structure
 
