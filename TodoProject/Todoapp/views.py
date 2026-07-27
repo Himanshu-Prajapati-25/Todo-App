@@ -3,9 +3,10 @@ from django.urls import reverse
 from django.http import HttpResponse
 from .models import Task
 
+
 def task_list(request):
     task = Task.objects.all().order_by('-title')
-    return render(request, 'Todo/task_list.html', {'tasks':task})
+    return render(request, 'Todo/task_list.html', {'task':task})
 
 def task_create(request):
     if request.method == 'POST':
@@ -29,8 +30,10 @@ def task_update(request, pk):
             task.description = description
             task.completed = completed
             task.save()
-            return redirect(reverse('Todoapp:task_list'))
+            return redirect('Todoapp:task_list')
         return render(request, 'Todo/task_form.html', {'task':task, 'error':'title cannot be empty'})
+    return render(request, 'Todo/task_form.html',{'task':task})
+
 
 def task_delete(request, pk):
     task = get_object_or_404(Task, pk=pk)
@@ -38,3 +41,10 @@ def task_delete(request, pk):
         task.delete()
         return redirect(reverse('Todoapp:task_list'))
     return render(request, 'Todo/task_confirm_delete.html', {'task':task})
+
+def task_toggle_complete(request, pk):
+    task = get_object_or_404(Task, pk = pk)
+    if request.method == "POST":
+        task.completed = not task.completed
+        task.save()
+        return redirect('Todoapp:task_list')
