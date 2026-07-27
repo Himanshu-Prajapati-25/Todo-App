@@ -34,6 +34,7 @@ def task_update(request, pk):
 
 def task_delete(request, pk):
     task = get_object_or_404(Task, pk=pk)
-      
-
-        
+    if request.method == 'POST':
+        task.delete()
+        return redirect(reverse('Todoapp:task_list'))
+    return render(request, 'Todo/task_confirm_delete.html', {'task':task})

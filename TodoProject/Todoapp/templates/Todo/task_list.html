@@ -1,0 +1,39 @@
+{% extends 'Todo/base.html' %}
+{% block content %}
+    <h1>All List</h1>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Done</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for task in task%}
+            <tr>
+                <td>{{task.title}}</td>
+                <td>{{task.description}}</td>
+                <td>
+                    <form method="POST" action="{% url 'Todoapp/task_toggle' task.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                      <button type="submit" class="btn btn-sm {% if task.completed %}btn-success{% else %}btn-secondary{% endif %}">
+                      {% if task.completed %}Done{% else %}Mark{% endif %}
+                      </button>
+                    </form>
+                </td>
+
+                <td>{{ task.created|date:"M d, Y H:i"}}</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" href="{% url 'Todoapp:task_update' task.pk %}">Edit</a>
+                    <a class="btn btn-sm btn-danger" href="{% url 'Todoapp:task_delete' task.pk %}">Delete</a>
+                </td>
+                {% empty %}
+                <td colspan="5">No Task available</td>
+                </tr>
+                {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
