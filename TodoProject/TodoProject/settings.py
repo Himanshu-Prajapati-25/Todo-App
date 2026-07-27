@@ -11,7 +11,6 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
  
 import os
-import urllib.parse
 from pathlib import Path
  
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -76,32 +75,14 @@ WSGI_APPLICATION = 'TodoProject.wsgi.application'
  
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
-#
-# Vercel ka serverless filesystem temporary hota hai, isliye SQLite production
-# mein data persist nahi karega. Agar DATABASE_URL env variable set hai
-# (Vercel Postgres/Neon/Supabase se), wahi use hoga; warna local dev ke liye
-# SQLite par fallback ho jaayega.
  
-if os.environ.get('DATABASE_URL'):
-    url = urllib.parse.urlparse(os.environ['DATABASE_URL'])
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': url.path.lstrip('/'),
-            'USER': url.username,
-            'PASSWORD': url.password,
-            'HOST': url.hostname,
-            'PORT': url.port,
-        }
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
-        }
-    }
- 
+}
+
  
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
