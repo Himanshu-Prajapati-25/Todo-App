@@ -1,6 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
-from django.http import HttpResponse
 from .models import Task
 
 
@@ -48,3 +47,13 @@ def task_toggle_complete(request, pk):
         task.completed = not task.completed
         task.save()
         return redirect('Todoapp:task_list')
+
+def profile(request):
+    user = {
+        'name':'Himanshu Prajapati',
+        'college':'CCS University Meerut',
+        'course':'B.Tech',
+        'branch':'Information Technology',
+        'email':'hp5122006@gmail.com',
+    }
+    return render(request, 'Todo/base.html', {'user':user})

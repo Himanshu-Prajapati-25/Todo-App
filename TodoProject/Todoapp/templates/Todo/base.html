@@ -19,5 +19,35 @@
         {% endblock %}
         
     </div>
+
+    <section>
+        <h2>Student Profile</h2>
+        <div>
+            <table class="user-details">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>College</th>
+                        <th>Course</th>
+                        <th>Branch</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for user in user %}
+                    <tr>
+                        <td>{{user.name}}</td>
+                        <td>{{user.college}}</td>
+                        <td>{{user.course}}</td>
+                        <td>{{user.branch}}</td>
+                        <td>{{user.email}}</td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+    </section>
 </body>
 </html>
