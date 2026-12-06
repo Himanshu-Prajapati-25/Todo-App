@@ -4,8 +4,21 @@ from .models import Task
 
 
 def task_list(request):
+    user = {
+        'name':'Himanshu Prajapati',
+        'college':'CCS University Meerut',
+        'course':'B.Tech',
+        'branch':'Information Technology',
+        'email':'hp5122006@gmail.com',
+    }
     task = Task.objects.all().order_by('-title')
-    return render(request, 'Todo/task_list.html', {'task':task})
+    return render(request,
+                  'Todo/task_list.html',
+                  {
+                      'task':task,
+                      'user':user,
+                  }
+    )
 
 def task_create(request):
     if request.method == 'POST':
@@ -49,11 +62,5 @@ def task_toggle_complete(request, pk):
         return redirect('Todoapp:task_list')
 
 def profile(request):
-    user = {
-        'name':'Himanshu Prajapati',
-        'college':'CCS University Meerut',
-        'course':'B.Tech',
-        'branch':'Information Technology',
-        'email':'hp5122006@gmail.com',
-    }
-    return render(request, 'Todo/base.html', {'user':user})
+
+    return render(request, 'Todo/base.html')
