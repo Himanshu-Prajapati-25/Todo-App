@@ -9,7 +9,7 @@ Ek simple Todo application jo **Django Framework** ka use karke maine banaya hai
 ## 🛠️ Tech Stack
 
 - **Backend:** Python, Django
-- **Database:** SQLite (local development) / PostgreSQL (production, Vercel)
+- **Database:** SQLite (local development) / MySQL (production, Vercel)
 - **Deployment:** Vercel
 
 ## ✨ Features
